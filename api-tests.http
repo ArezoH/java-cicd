@@ -1,0 +1,284 @@
+
+@baseUrl = http://localhost:8080
+@token = eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0ZXN0dXNlcjEiLCJpYXQiOjE3NzAxNDQ2NTQsImV4cCI6MTc3MDIzMTA1NH0.29KZlW_1iPeN-UYTpkuK0gKY9YcZn-2rYFmvEdXY2IQ
+
+### ============================================
+### AUTH ENDPOINTS
+### ============================================
+
+### Register a new user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@test.com",
+  "password": "password123"
+}
+
+### Login (Copy the token from response!)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser1",
+  "password": "password123"
+}
+
+### ============================================
+### USER ENDPOINTS
+### ============================================
+
+### Get all users
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{token}}
+
+### Get user by ID
+GET {{baseUrl}}/api/users/1
+Authorization: Bearer {{token}}
+
+### ============================================
+### TASK ENDPOINTS
+### ============================================
+
+### Create Task (with all fields including dueDate)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete JWT Assignment",
+  "description": "Implement Tasks and Notes features with full CRUD",
+  "status": "TODO",
+  "priority": "HIGH",
+  "dueDate": "2025-02-15T18:00:00"
+}
+
+### Create Task (minimal - without dueDate)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Quick Task",
+  "description": "No deadline needed",
+  "status": "TODO",
+  "priority": "LOW"
+}
+
+### Create Task (IN_PROGRESS status)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Working on Feature",
+  "description": "Currently in progress",
+  "status": "IN_PROGRESS",
+  "priority": "MEDIUM",
+  "dueDate": "2025-02-20T12:00:00"
+}
+
+### Get all Tasks
+GET {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+
+### Get Task by ID
+GET {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+### Update Task
+PUT {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Updated Task Title",
+  "description": "This task has been updated",
+  "status": "IN_PROGRESS",
+  "priority": "MEDIUM",
+  "dueDate": "2025-02-25T14:00:00"
+}
+
+### Complete Task (Mark as DONE)
+PATCH {{baseUrl}}/api/tasks/1/complete
+Authorization: Bearer {{token}}
+
+### Delete Task
+DELETE {{baseUrl}}/api/tasks/2
+Authorization: Bearer {{token}}
+
+### ============================================
+### ERROR TEST CASES
+### ============================================
+
+### Create Task - Missing required field (should return 400)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "description": "Missing title",
+  "status": "TODO",
+  "priority": "HIGH"
+}
+
+### Create Task - Invalid status (should return 400)
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Invalid Status Task",
+  "status": "INVALID",
+  "priority": "HIGH"
+}
+
+### Get Task - Non-existent ID (should return 404)
+GET {{baseUrl}}/api/tasks/9999
+Authorization: Bearer {{token}}
+
+### Access without token (should return 401/403)
+GET {{baseUrl}}/api/tasks
+```
+
+---
+
+
+### ============================================
+### NOTE ENDPOINTS
+### ============================================
+
+### Create Note (with all fields)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Spring Boot Notes 1",
+  "content": "Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications.",
+  "category": "STUDY",
+  "favorite": true,
+  "color": "#F7D540"
+}
+
+### Create Note (minimal)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Quick Reminder",
+  "content": "Remember to commit code",
+  "category": "PERSONAL"
+}
+
+### Create Note (WORK category)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Meeting Notes",
+  "content": "Discussed project timeline and deliverables",
+  "category": "WORK",
+  "favorite": false,
+  "color": "#4169E1"
+}
+
+### Create Note (OTHER category, favorite)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Random Ideas",
+  "content": "Some creative ideas for future projects",
+  "category": "OTHER",
+  "favorite": true,
+  "color": "#32CD32"
+}
+
+### Get all Notes
+GET {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+
+### Get Note by ID
+GET {{baseUrl}}/api/notes/1
+Authorization: Bearer {{token}}
+
+### Get Favorite Notes
+GET {{baseUrl}}/api/notes/favorites
+Authorization: Bearer {{token}}
+
+### Get Notes by Category - PERSONAL
+GET {{baseUrl}}/api/notes/category/PERSONAL
+Authorization: Bearer {{token}}
+
+### Get Notes by Category - WORK
+GET {{baseUrl}}/api/notes/category/WORK
+Authorization: Bearer {{token}}
+
+### Get Notes by Category - STUDY
+GET {{baseUrl}}/api/notes/category/STUDY
+Authorization: Bearer {{token}}
+
+### Get Notes by Category - OTHER
+GET {{baseUrl}}/api/notes/category/OTHER
+Authorization: Bearer {{token}}
+
+### Update Note
+PUT {{baseUrl}}/api/notes/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Updated Spring Boot Notes",
+  "content": "Updated content with more details about Spring Boot features",
+  "category": "STUDY",
+  "favorite": true,
+  "color": "#FF6347"
+}
+
+### Delete Note
+DELETE {{baseUrl}}/api/notes/2
+Authorization: Bearer {{token}}
+
+### ============================================
+### NOTE ERROR TEST CASES
+### ============================================
+
+### Create Note - Missing title (should return 400)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Missing title field",
+  "category": "PERSONAL"
+}
+
+### Create Note - Invalid category (should return 400)
+POST {{baseUrl}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Invalid Category Note",
+  "category": "INVALID"
+}
+
+### Get Note - Non-existent ID (should return 404)
+GET {{baseUrl}}/api/notes/9999
+Authorization: Bearer {{token}}
+
+
+
+-------
+
+## 📋 How to Use in VS Code
+
+1. **Install REST Client Extension:**
+   - Open VS Code Extensions (`Ctrl+Shift+X`)
+   - Search for "REST Client" by Huachao Mao
+   - Install it
